@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finance pour Startups — Cours Master</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f5f2eb;
+    --accent: #c84b2f;
+    --accent2: #1a5276;
+    --gold: #b8960c;
+    --rule: #0f0e0c22;
+    --mono: 'IBM Plex Mono', monospace;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --sidebar: 260px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.75;
+    font-size: 16px;
+  }
+
+  /* ── NAV LATÉRALE ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0;
+    width: var(--sidebar);
+    height: 100vh;
+    background: var(--ink);
+    color: var(--paper);
+    overflow-y: auto;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+
+  nav .nav-header {
+    padding: 2rem 1.5rem 1.5rem;
+    border-bottom: 1px solid #ffffff18;
+  }
+
+  nav .nav-label {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #ffffff55;
+    margin-bottom: 0.4rem;
+  }
+
+  nav .nav-title {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #fff;
+  }
+
+  nav .nav-title span {
+    color: var(--accent);
+  }
+
+  nav ul {
+    list-style: none;
+    padding: 1rem 0;
+    flex: 1;
+  }
+
+  nav ul li a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.45rem 1.5rem;
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: #ffffff88;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    border-left: 2px solid transparent;
+    line-height: 1.4;
+  }
+
+  nav ul li a:hover, nav ul li a.active {
+    color: #fff;
+    background: #ffffff0d;
+    border-left-color: var(--accent);
+  }
+
+  nav ul li a .num {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: var(--accent);
+    min-width: 1.5rem;
+  }
+
+  nav .nav-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #ffffff18;
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    color: #ffffff33;
+    line-height: 1.6;
+  }
+
+  /* ── CONTENU PRINCIPAL ── */
+  main {
+    margin-left: var(--sidebar);
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 5rem 5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #c84b2f18 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: 'FINANCE';
+    position: absolute;
+    bottom: -20px; right: 3rem;
+    font-family: var(--serif);
+    font-size: 9rem;
+    font-weight: 900;
+    color: #ffffff06;
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 30px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: 3.2rem;
+    font-weight: 900;
+    line-height: 1.1;
+    max-width: 700px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: #ffffffaa;
+    max-width: 580px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .hero-meta-item .label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ffffff44;
+  }
+
+  .hero-meta-item .value {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #ffffffcc;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 4rem 5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  section:nth-child(even) {
+    background: #faf8f3;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-num {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    min-width: 2.5rem;
+    padding-top: 0.4rem;
+    letter-spacing: 0.05em;
+  }
+
+  .section-title-wrap h2 {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+
+  .section-title-wrap .section-subtitle {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: #888;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── TYPOGRAPHIE ── */
+  h3 {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 2rem 0 0.8rem;
+    color: var(--ink);
+  }
+
+  h4 {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin: 1.8rem 0 0.6rem;
+    border-bottom: 1px solid var(--accent2);
+    padding-bottom: 0.3rem;
+  }
+
+  p {
+    margin-bottom: 1rem;
+    max-width: 760px;
+  }
+
+  strong { font-weight: 600; }
+  em { font-style: italic; }
+
+  /* ── DÉFINITIONS ── */
+  .def-box {
+    border-left: 3px solid var(--accent);
+    background: #fff;
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+    max-width: 760px;
+    box-shadow: 0 2px 12px #0f0e0c08;
+  }
+
+  .def-box .def-label {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .def-box .def-term {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  .def-box p { margin: 0; font-size: 0.9rem; color: #444; max-width: none; }
+
+  /* ── FORMULES ── */
+  .formula-box {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1.2rem 2rem;
+    border-radius: 2px;
+    font-family: var(--mono);
+    font-size: 0.88rem;
+    margin: 1.5rem 0;
+    max-width: 760px;
+    line-height: 2;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .formula-box::before {
+    content: 'FORMULE';
+    position: absolute;
+    top: 0.5rem; right: 1rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: #ffffff33;
+  }
+
+  .formula-box .formula-name {
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+
+  .formula-box .formula-eq {
+    font-size: 1rem;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .formula-box .formula-note {
+    font-size: 0.72rem;
+    color: #ffffff66;
+    margin-top: 0.4rem;
+  }
+
+  /* ── TABLEAUX ── */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 1.5rem 0;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.84rem;
+    max-width: 900px;
+  }
+
+  thead tr {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  thead th {
+    padding: 0.8rem 1rem;
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.1s;
+  }
+
+  tbody tr:hover { background: #fff; }
+
+  tbody td {
+    padding: 0.75rem 1rem;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  tbody td:first-child {
+    font-weight: 600;
+    font-size: 0.82rem;
+  }
+
+  tbody .accent { color: var(--accent); font-weight: 600; }
+  tbody .blue { color: var(--accent2); font-weight: 600; }
+  tbody .gold { color: var(--gold); font-weight: 600; }
+
+  /* ── CHIFFRES CLÉS ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+    max-width: 900px;
+  }
+
+  .kpi-card {
+    background: #fff;
+    border: 1px solid var(--rule);
+    padding: 1.2rem;
+    position: relative;
+  }
+
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent);
+  }
+
+  .kpi-card.blue::before { background: var(--accent2); }
+  .kpi-card.gold::before { background: var(--gold); }
+
+  .kpi-val {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+
+  .kpi-card.blue .kpi-val { color: var(--accent2); }
+  .kpi-card.gold .kpi-val { color: var(--gold); }
+
+  .kpi-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+
+  .kpi-note {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    color: #999;
+    line-height: 1.4;
+  }
+
+  /* ── NOTES ET ALERTES ── */
+  .note {
+    background: #fffbea;
+    border: 1px solid #f0e68c;
+    border-left: 3px solid var(--gold);
+    padding: 0.9rem 1.2rem;
+    margin: 1.2rem 0;
+    font-size: 0.86rem;
+    max-width: 760px;
+  }
+
+  .note strong { color: var(--gold); }
+
+  .alert {
+    background: #fff5f3;
+    border: 1px solid #f0b0a0;
+    border-left: 3px solid var(--accent);
+    padding: 0.9rem 1.2rem;
+    margin: 1.2rem 0;
+    font-size: 0.86rem;
+    max-width: 760px;
+  }
+
+  .alert strong { color: var(--accent); }
+
+  /* ── RÉFÉRENCES ── */
+  .ref {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent2);
+    cursor: default;
+    border-bottom: 1px dashed var(--accent2);
+  }
+
+  .refs-section {
+    background: #f0ede6;
+    padding: 3rem 5rem;
+  }
+
+  .refs-section h2 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .refs-list {
+    list-style: none;
+    max-width: 800px;
+  }
+
+  .refs-list li {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.82rem;
+    color: #444;
+    line-height: 1.5;
+  }
+
+  .refs-list li .ref-num {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    padding-top: 0.15rem;
+  }
+
+  /* ── STAGE FUNNEL ── */
+  .funnel {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 700px;
+    margin: 1.5rem 0;
+  }
+
+  .funnel-step {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .funnel-step:last-child { border-bottom: none; }
+
+  .funnel-label {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1rem;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .funnel-label .stage-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #fff;
+    font-family: var(--sans);
+  }
+
+  .funnel-label .stage-amount {
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+
+  .funnel-body {
+    background: #fff;
+    padding: 0.9rem 1.2rem;
+    font-size: 0.83rem;
+    line-height: 1.6;
+  }
+
+  .funnel-body strong { color: var(--accent2); }
+
+  /* ── ACCORDION ── */
+  details {
+    border: 1px solid var(--rule);
+    margin: 0.5rem 0;
+    max-width: 760px;
+    background: #fff;
+  }
+
+  summary {
+    cursor: pointer;
+    padding: 0.9rem 1.2rem;
+    font-weight: 600;
+    font-size: 0.88rem;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    user-select: none;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary::after {
+    content: '+';
+    font-size: 1.2rem;
+    color: var(--accent);
+    transition: transform 0.2s;
+  }
+
+  details[open] summary::after { content: '−'; }
+
+  details .details-body {
+    padding: 0.8rem 1.2rem 1.2rem;
+    font-size: 0.85rem;
+    border-top: 1px solid var(--rule);
+    line-height: 1.7;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    :root { --sidebar: 0px; }
+    nav { display: none; }
+    .hero, section, .refs-section { padding: 2.5rem 1.8rem; }
+    .hero h1 { font-size: 2rem; }
+    .hero::after { display: none; }
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    nav { display: none; }
+    main { margin-left: 0; }
+  }
+
+  /* ── PROGRESS BAR ── */
+  #progress {
+    position: fixed;
+    top: 0; left: var(--sidebar); right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(0);
+    z-index: 200;
+    transition: transform 0.05s linear;
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- ════════════════════════════════════════
+     NAVIGATION LATÉRALE
+════════════════════════════════════════ -->
+<nav id="sidenav">
+  <div class="nav-header">
+    <div class="nav-label">Cours Master · Série Entrepreneuriat</div>
+    <div class="nav-title">Finance pour <span>Startups</span></div>
+  </div>
+  <ul>
+    <li><a href="#s0"><span class="num">00</span>Introduction & typologies</a></li>
+    <li><a href="#s1"><span class="num">01</span>L'écosystème startup</a></li>
+    <li><a href="#s2"><span class="num">02</span>Structure du capital</a></li>
+    <li><a href="#s3"><span class="num">03</span>Les levées de fonds</a></li>
+    <li><a href="#s4"><span class="num">04</span>Métriques & KPIs</a></li>
+    <li><a href="#s5"><span class="num">05</span>États financiers</a></li>
+    <li><a href="#s6"><span class="num">06</span>Valorisation</a></li>
+    <li><a href="#s7"><span class="num">07</span>Term Sheet & due diligence</a></li>
+    <li><a href="#s8"><span class="num">08</span>Stratégies de sortie</a></li>
+    <li><a href="#refs"><span class="num">—</span>Références</a></li>
+  </ul>
+  <div class="nav-footer">
+    Cours conçu pour un profil ingénieur<br>
+    (PTSI/PT · ESTP GME)<br><br>
+    Niveau : Master 2 · Entrepreneuriat<br>
+    Dernière mise à jour : 2025
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════
+     CONTENU
+════════════════════════════════════════ -->
+<main>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Master · Finance & Entrepreneuriat</div>
+  <h1>Finance pour <em>Startups</em><br>— Fondamentaux</h1>
+  <p class="hero-sub">
+    De la cap table au term sheet, des KPIs SaaS à la valorisation DCF : maîtrisez les concepts financiers indispensables pour créer, rejoindre ou lever des fonds dans une startup. Cours conçu pour un profil ingénieur, avec des définitions rigoureuses et des ordres de grandeur chiffrés.
+  </p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><span class="label">Niveau</span><span class="value">Master 2 / Bac+5</span></div>
+    <div class="hero-meta-item"><span class="label">Prérequis</span><span class="value">Bases comptables, algèbre linéaire</span></div>
+    <div class="hero-meta-item"><span class="label">Références</span><span class="value">Damodaran, Berk & DeMarzo, INSEE</span></div>
+    <div class="hero-meta-item"><span class="label">Durée estimée</span><span class="value">~8 heures de lecture active</span></div>
+  </div>
+</div>
+
+<!-- ── SECTION 0 ── -->
+<section id="s0">
+  <div class="section-header">
+    <div class="section-num">00</div>
+    <div class="section-title-wrap">
+      <h2>Introduction — Typologies d'entreprises</h2>
+      <div class="section-subtitle">PME · ETI · Grande entreprise · Startup · Licorne</div>
+    </div>
+  </div>
+
+  <p>Avant d'aborder la finance des startups, il est essentiel de comprendre pourquoi une startup n'est <em>pas</em> une petite PME. La différence n'est pas seulement quantitative (taille, chiffre d'affaires) mais <strong>structurelle et stratégique</strong>. Une startup est construite autour d'une hypothèse de croissance exponentielle ; une PME est construite autour d'une rentabilité durable.</p>
+
+  <h3>Catégorisation légale et statistique (UE & France)</h3>
+  <p>La classification européenne <span class="ref">[Recommandation CE 2003/361/CE]</span> distingue quatre catégories selon l'effectif, le chiffre d'affaires annuel (CA) et le total de bilan :</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Catégorie</th>
+          <th>Effectif</th>
+          <th>CA annuel</th>
+          <th>Total bilan</th>
+          <th>Exemples (France)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Micro-entreprise</td><td>&lt; 10</td><td>≤ 2 M€</td><td>≤ 2 M€</td><td>Artisan, consultant indépendant</td></tr>
+        <tr><td>Petite entreprise</td><td>10 – 49</td><td>≤ 10 M€</td><td>≤ 10 M€</td><td>Boulangerie artisanale, agence web</td></tr>
+        <tr><td>Moyenne entreprise (PME)</td><td>50 – 249</td><td>≤ 50 M€</td><td>≤ 43 M€</td><td>Imprimeur régional, traiteur industriel</td></tr>
+        <tr><td>ETI (intermédiaire, France)</td><td>250 – 4 999</td><td>≤ 1,5 Md€</td><td>≤ 2 Md€</td><td>Radiall, Manitou, Fleury Michon</td></tr>
+        <tr><td>Grande entreprise</td><td>≥ 5 000</td><td>&gt; 1,5 Md€</td><td>&gt; 2 Md€</td><td>TotalEnergies, Airbus, LVMH</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>En France, les PME représentent <strong>99,8 % des entreprises</strong> mais ne génèrent que 43 % de la valeur ajoutée marchande <span class="ref">[INSEE, Faits et chiffres 2023]</span>. Les ETI, catégorie spécifiquement française créée par la loi de modernisation de l'économie (LME) de <strong>2008</strong>, sont considérées comme un chaînon manquant avec le tissu industriel allemand (<em>Mittelstand</em>).</p>
+
+  <h3>La startup : une définition fonctionnelle</h3>
+
+  <div class="def-box">
+    <div class="def-label">Définition — Référence</div>
+    <div class="def-term">Startup (Steve Blank, 2010)</div>
+    <p>« A startup is a <em>temporary organization</em> designed to search for a repeatable and scalable business model. » — contrairement à une entreprise classique qui <em>exécute</em> un modèle connu, une startup <em>cherche</em> son modèle sous incertitude radicale.</p>
+  </div>
+
+  <div class="def-box">
+    <div class="def-label">Définition — Référence</div>
+    <div class="def-term">Startup (Eric Ries, The Lean Startup, 2011)</div>
+    <p>« A startup is a human institution designed to create a new product or service under conditions of <em>extreme uncertainty</em>. » Cette définition insiste sur l'<strong>incertitude</strong> comme caractéristique fondamentale, non la taille.</p>
+  </div>
+
+  <h3>Tableau de comparaison structurelle</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Dimension</th><th>PME classique</th><th>ETI</th><th>Startup</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Objectif financier</td>
+          <td>Rentabilité & pérennité</td>
+          <td>Croissance organique + acquisitions</td>
+          <td class="accent">Croissance exponentielle → liquidité</td>
+        </tr>
+        <tr>
+          <td>Financement principal</td>
+          <td>Banques, autofinancement</td>
+          <td>Marché obligataire, fonds PE</td>
+          <td class="accent">VC, Business Angels, dette venture</td>
+        </tr>
+        <tr>
+          <td>Horizon décisionnel</td>
+          <td>Court-moyen terme (1–5 ans)</td>
+          <td>Moyen-long terme (3–10 ans)</td>
+          <td class="accent">Court terme (runway) + long terme (exit)</td>
+        </tr>
+        <tr>
+          <td>Indicateur clé</td>
+          <td>EBITDA, résultat net</td>
+          <td>ROE, dette/EBITDA</td>
+          <td class="accent">MRR, ARR, CAC, LTV, Burn rate</td>
+        </tr>
+        <tr>
+          <td>Dilution actionnaires</td>
+          <td>Rare (holding familial)</td>
+          <td>Modérée (LBO partiel)</td>
+          <td class="accent">Structurelle (3–6 tours de table)</td>
+        </tr>
+        <tr>
+          <td>Tolérance aux pertes</td>
+          <td>Très faible</td>
+          <td>Faible à modérée</td>
+          <td class="accent">Élevée si justifiée par la croissance</td>
+        </tr>
+        <tr>
+          <td>Gouvernance</td>
+          <td>Gérante / PDG familial</td>
+          <td>Conseil d'admin. professionnel</td>
+          <td class="accent">Board avec droits préférentiels VC</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <strong>⚡ Insight ingénieur :</strong> Penser une startup comme un <em>système hors régime stationnaire</em>. Une PME opère autour d'un point de fonctionnement stable (régime permanent). Une startup, elle, cherche à traverser plusieurs bifurcations (product-market fit, go-to-market scale, profitabilité) — chaque transition impose un changement de structure financière.
+  </div>
+
+  <h3>La Licorne, la Gazelle et le Centaure</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Terme</th><th>Définition</th><th>Seuil</th><th>Exemples français</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Gazelle</td><td>Startup à forte croissance (&gt;20%/an, 3 ans consécutifs)</td><td>—</td><td>Pennylane, Payfit (avant licorne)</td></tr>
+        <tr><td class="blue">Licorne</td><td>Startup non cotée valorisée ≥ 1 Md$</td><td>≥ 1 Md$</td><td>Mistral AI, Contentsquare, Alan</td></tr>
+        <tr><td>Centaure</td><td>ARR (revenu récurrent annuel) ≥ 100 M$</td><td>ARR ≥ 100 M$</td><td>Critereon interne aux VC</td></tr>
+        <tr><td class="accent">Décacorne</td><td>Valorisation ≥ 10 Md$</td><td>≥ 10 Md$</td><td>Voodoo, Mirakl (FR)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>En 2024, la France comptait <strong>35 licornes</strong> <span class="ref">[Bpifrance, Baromètre des startups françaises, 2024]</span>, contre 3 en 2017. L'objectif gouvernemental de "La French Tech" visait 25 licornes pour 2025 — objectif atteint et dépassé.</p>
+</section>
+
+<!-- ── SECTION 1 ── -->
+<section id="s1">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title-wrap">
+      <h2>L'écosystème startup & ses acteurs</h2>
+      <div class="section-subtitle">Acteurs · Codes · Vocabulaire fondamental</div>
+    </div>
+  </div>
+
+  <h3>La chaîne de valeur du financement</h3>
+  <p>L'écosystème startup fonctionne selon une logique de <strong>pipeline d'investissement</strong> : des acteurs interviennent à différents stades, chacun acceptant un niveau de risque différent en échange d'un rendement espéré différent. Cette logique est radicalement différente du crédit bancaire.</p>
+
+  <div class="funnel">
+    <div class="funnel-step">
+      <div class="funnel-label">
+        <span class="stage-name">Pre-seed</span>
+        <span class="stage-amount">0 – 500 K€</span>
+      </div>
+      <div class="funnel-body">
+        <strong>Love money, Business Angels, incubateurs.</strong> La startup n'a souvent que l'idée et/ou un MVP. Les incubateurs publics (Station F, incubateurs HEC, X-Mines…) fournissent du réseau et parfois 15–50 K€. Les Business Angels apportent 20–200 K€ avec une prise de participation de <strong>5–15 %</strong>.
+      </div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-label">
+        <span class="stage-name">Seed</span>
+        <span class="stage-amount">500 K€ – 3 M€</span>
+      </div>
+      <div class="funnel-body">
+        <strong>Fonds early-stage (Kima, Partech Seed, Seedcamp…).</strong> La startup doit montrer un début de traction (premiers clients, MVP validé). Dilution typique : <strong>15–25 %</strong> par tour. Valorisation pre-money typique : 2–8 M€.
+      </div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-label">
+        <span class="stage-name">Série A</span>
+        <span class="stage-amount">3 – 15 M€</span>
+      </div>
+      <div class="funnel-body">
+        <strong>VC institutionnels (Accel, Index, Bpifrance Large Venture…).</strong> Le product-market fit doit être démontré. Les métriques (MRR, rétention, CAC/LTV) sont scrutées rigoureusement. Valorisation pre-money : 15–60 M€.
+      </div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-label">
+        <span class="stage-name">Série B/C</span>
+        <span class="stage-amount">15 – 100 M€</span>
+      </div>
+      <div class="funnel-body">
+        <strong>Fonds growth (Tiger Global, Softbank, growth funds).</strong> Objectif : accélérer l'expansion géographique, recruter massivement, dominer le marché. Le modèle économique est validé ; on investit sur la <em>mise à l'échelle</em>.
+      </div>
+    </div>
+    <div class="funnel-step">
+      <div class="funnel-label">
+        <span class="stage-name">Série D+</span>
+        <span class="stage-amount">&gt; 100 M€</span>
+      </div>
+      <div class="funnel-body">
+        <strong>Fonds late-stage, fonds souverains, crossover funds.</strong> Pré-IPO ou consolidation de marché. La startup vise une introduction en bourse ou une acquisition stratégique. Exemple : Mistral AI levait <strong>600 M$ en Série B</strong> en juin 2024 <span class="ref">[Bloomberg, juin 2024]</span>.
+      </div>
+    </div>
+  </div>
+
+  <h3>Les acteurs clés</h3>
+  <h4>Investisseurs en capital</h4>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Acteur</th><th>Nature</th><th>Ticket moyen</th><th>Rôle au board</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Business Angel (BA)</td><td>Individu, souvent entrepreneur</td><td>20–200 K€</td><td>Mentor, réseau</td></tr>
+        <tr><td>Fonds VC</td><td>Société de gestion (ex: Sequoia, Accel)</td><td>500 K€ – 50 M€</td><td>Siège au board, droits de veto</td></tr>
+        <tr><td>Corporate VC (CVC)</td><td>Filiale d'investissement d'un grand groupe</td><td>1 M€ – 20 M€</td><td>Accès marché, synergies</td></tr>
+        <tr><td>Bpifrance</td><td>Banque publique d'investissement</td><td>Variable</td><td>Coinvestisseur, garanties</td></tr>
+        <tr><td>Family Office</td><td>Gestion de patrimoine privé</td><td>500 K€ – 10 M€</td><td>Passif ou board observateur</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Autres acteurs de l'écosystème</h4>
+  <p><strong>Accélérateurs</strong> (Y Combinator, Techstars, The Family) : programmes de 3–6 mois offrant du mentorat en échange de <strong>5–7 % de capital</strong>. Y Combinator investit 500 K$ pour 7 % depuis 2023 <span class="ref">[YC, Standard Deal Terms, 2023]</span>.</p>
+  <p><strong>Avocats spécialisés</strong> (Gide, Orrick, Taylor Wessing) : indispensables pour les term sheets, les pactes d'actionnaires et la structuration des BSPCE.</p>
+  <p><strong>Banques spécialisées</strong> (Silicon Valley Bank était emblématique ; en France : Société Générale Venture, BNP Startups) : proposent de la <em>venture debt</em> (dette sans dilution) aux startups ayant déjà levé du VC.</p>
+
+  <h3>Glossaire fondamental</h3>
+  <details>
+    <summary>Pre-money vs Post-money Valuation</summary>
+    <div class="details-body">
+      <strong>Pre-money valuation :</strong> valorisation de l'entreprise <em>avant</em> l'injection des nouveaux capitaux. <strong>Post-money = Pre-money + montant levé</strong>. Si une startup est valorisée 10 M€ pre-money et lève 2 M€, la valorisation post-money est 12 M€ et l'investisseur détient 2/12 = 16,7 % de la société.
+    </div>
+  </details>
+  <details>
+    <summary>Dilution</summary>
+    <div class="details-body">
+      À chaque tour de table, les actionnaires existants voient leur pourcentage de détention diminuer. La dilution est inévitable mais doit être compensée par la hausse de valeur de chaque action. Un fondateur qui passe de 100 % à 10 % après 4 tours peut être enrichi si la valeur de sa participation en euros a été multipliée.
+    </div>
+  </details>
+  <details>
+    <summary>Runway</summary>
+    <div class="details-body">
+      Durée pendant laquelle une startup peut survivre avec sa trésorerie actuelle, sans nouvelle levée ni revenus supplémentaires. <strong>Runway (mois) = Trésorerie / Burn rate mensuel</strong>. Un runway de 18 mois est considéré comme un minimum confortable pour lancer un nouveau tour. En dessous de 6 mois, situation critique.
+    </div>
+  </details>
+  <details>
+    <summary>Burn rate (gross & net)</summary>
+    <div class="details-body">
+      <strong>Gross burn rate :</strong> total des dépenses mensuelles. <strong>Net burn rate = Gross burn − Revenus mensuels.</strong> C'est le net burn qui détermine le runway. Exemple : dépenses = 200 K€/mois, revenus = 80 K€/mois → net burn = 120 K€/mois.
+    </div>
+  </details>
+  <details>
+    <summary>Cap table (Tableau de capitalisation)</summary>
+    <div class="details-body">
+      Document listant tous les actionnaires d'une startup, leur nombre d'actions, leur type (ordinaires, préférentielles, BSPCE…) et leur pourcentage de détention. C'est le <em>registre du pouvoir économique et décisionnel</em> de l'entreprise. Géré via des outils comme Carta, Ledgy ou Capdesk.
+    </div>
+  </details>
+  <details>
+    <summary>BSPCE (France) / Stock-options</summary>
+    <div class="details-body">
+      <strong>BSPCE :</strong> Bons de Souscription de Parts de Créateur d'Entreprise. Mécanisme fiscal spécifiquement français permettant aux salariés d'acquérir des actions à un prix fixé au moment de l'attribution. Si l'action vaut 10 € à l'attribution et 100 € à l'exercice, le gain de 90 € est imposé au taux forfaitaire de 30 % (PFU) si l'entreprise avait ≥ 3 ans d'ancienneté au moment de l'attribution. Outil clé de rétention des talents en startup.
+    </div>
+  </details>
+</section>
+
+<!-- ── SECTION 2 ── -->
+<section id="s2">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title-wrap">
+      <h2>Structure du capital</h2>
+      <div class="section-subtitle">Equity · Instruments financiers · Gouvernance</div>
+    </div>
+  </div>
+
+  <h3>Types d'actions</h3>
+  <p>Une startup émet plusieurs catégories d'actions aux droits distincts. Cette hiérarchie est fondamentale pour comprendre les enjeux lors d'une acquisition ou d'une introduction en bourse.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Instrument</th><th>Porteur typique</th><th>Droits financiers</th><th>Droits de gouvernance</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Actions ordinaires (AO)</td>
+          <td>Fondateurs, employés (BSPCE)</td>
+          <td>Dividendes résiduels, plus-value résiduelle</td>
+          <td>Droit de vote classique (1 action = 1 vote)</td>
+        </tr>
+        <tr>
+          <td>Actions de préférence (ADP)</td>
+          <td>Investisseurs VC</td>
+          <td><strong>Liquidation préférentielle</strong> (1x, 2x, participating…)</td>
+          <td>Droit de veto sur décisions stratégiques</td>
+        </tr>
+        <tr>
+          <td>BSPCE / Warrants</td>
+          <td>Salariés, dirigeants</td>
+          <td>Droit d'achat à prix fixé (strike price)</td>
+          <td>Aucun avant exercice</td>
+        </tr>
+        <tr>
+          <td>Obligations Convertibles (OC)</td>
+          <td>BA, fonds bridge</td>
+          <td>Intérêts + conversion en actions au prochain tour</td>
+          <td>Aucun avant conversion</td>
+        </tr>
+        <tr>
+          <td>BSA Air (France)</td>
+          <td>BA pour financement rapide</td>
+          <td>Conversion en actions avec décote (20 %) au prochain tour</td>
+          <td>Aucun avant conversion</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>La liquidation préférentielle (Liquidation Preference)</h3>
+
+  <div class="def-box">
+    <div class="def-label">Définition critique</div>
+    <div class="def-term">Liquidation Preference</div>
+    <p>Clause garantissant aux investisseurs en ADP de récupérer leur investissement initial (×1, ×2…) <em>avant</em> tout partage avec les actionnaires ordinaires lors d'un événement de liquidité (vente, IPO). Mécanisme de protection du capital investisseur.</p>
+  </div>
+
+  <p><strong>Exemple numérique :</strong> Un VC investit 5 M€ pour 25 % avec une liquidation préférentielle 1× non participante. La startup est vendue 12 M€.</p>
+
+  <div class="formula-box">
+    <div class="formula-name">Scénario sans liquidation préférentielle (pro-rata)</div>
+    <div class="formula-eq">VC reçoit = 12 M€ × 25 % = 3 M€</div>
+    <div class="formula-name" style="margin-top:0.8rem">Scénario avec liquidation préférentielle 1×</div>
+    <div class="formula-eq">VC reçoit = min(5 M€, 25% × 12 M€) → VC exerce préférence = 5 M€</div>
+    <div class="formula-eq">Fondateurs reçoivent = 12 − 5 = 7 M€</div>
+    <div class="formula-note">Note : ici la liquidation préférentielle est favorable au VC car 5 M€ &gt; 3 M€. Au-delà de 20 M€, le VC aurait choisi la conversion pro-rata.</div>
+  </div>
+
+  <p>Le <strong>seuil de conversion</strong> est calculé simplement :</p>
+  <div class="formula-box">
+    <div class="formula-name">Seuil de conversion (non participante)</div>
+    <div class="formula-eq">Prix de vente seuil = Liquidation Pref / % détenu = 5 M€ / 25 % = 20 M€</div>
+    <div class="formula-note">En dessous de 20 M€, le VC préfère sa préférence. Au-dessus, il convertit en ordinaire.</div>
+  </div>
+
+  <h3>Anti-dilution</h3>
+  <p>Clause protégeant les investisseurs en cas de down round (levée à valorisation inférieure à la précédente). Deux mécanismes principaux :</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Mécanisme</th><th>Principe</th><th>Impact fondateurs</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Full Ratchet</td>
+          <td>Le prix d'exercice des ADP est ajusté au nouveau prix, quelle que soit la quantité émise</td>
+          <td class="accent">Très dilutif — rare en Europe</td>
+        </tr>
+        <tr>
+          <td>Weighted Average (Broad-Based)</td>
+          <td>Ajustement pondéré tenant compte du volume émis au nouveau prix</td>
+          <td class="blue">Standard de marché — acceptable</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>La gouvernance : qui contrôle vraiment ?</h3>
+  <p>Dans une startup, la détention d'actions ne suffit pas à définir le contrôle. Les droits de gouvernance sont négociés dans le <strong>pacte d'actionnaires</strong> (shareholders' agreement). Points clés :</p>
+  <ul style="margin: 0.5rem 0 1rem 1.5rem; max-width: 720px; line-height: 1.9;">
+    <li><strong>Drag-along :</strong> droit de forcer les actionnaires minoritaires à vendre si les majoritaires trouvent un acquéreur.</li>
+    <li><strong>Tag-along :</strong> droit pour les minoritaires de vendre aux mêmes conditions que les majoritaires.</li>
+    <li><strong>Veto :</strong> les VC ont souvent un droit de veto sur les décisions >X M€, les cessions, les émissions nouvelles.</li>
+    <li><strong>Board composition :</strong> typiquement 2 sièges fondateurs, 2 sièges VC, 1 indépendant. Le board vote les décisions stratégiques.</li>
+    <li><strong>Pro-rata rights :</strong> droit pour un investisseur de maintenir son % en participant aux tours suivants.</li>
+  </ul>
+</section>
+
+<!-- ── SECTION 3 ── -->
+<section id="s3">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title-wrap">
+      <h2>Les levées de fonds</h2>
+      <div class="section-subtitle">Process · Instruments · Dilution cumulée</div>
+    </div>
+  </div>
+
+  <h3>Panorama statistique</h3>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-val">8,3 Md€</div>
+      <div class="kpi-label">Levées de fonds tech en France</div>
+      <div class="kpi-note">2023, en baisse après le record de 13,5 Md€ en 2022 <span class="ref">[Bpifrance, 2024]</span></div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-val">~10 %</div>
+      <div class="kpi-label">Startups qui lèvent après seed</div>
+      <div class="kpi-note">90 % des startups Seed ne parviennent pas à lever une Série A <span class="ref">[CB Insights, 2023]</span></div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-val">6–9 mois</div>
+      <div class="kpi-label">Durée d'un process de levée</div>
+      <div class="kpi-note">De la première prise de contact à la clôture des fonds</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">20–25 %</div>
+      <div class="kpi-label">Dilution moyenne par tour</div>
+      <div class="kpi-note">Standard de marché Série A/B <span class="ref">[First Round Capital Survey, 2023]</span></div>
+    </div>
+  </div>
+
+  <h3>Le processus de levée de fonds</h3>
+  <p>Un processus de levée est structuré comme un <em>processus M&A inversé</em> : c'est le vendeur (la startup) qui présente à des acheteurs (les fonds) qui font leur due diligence. Les étapes :</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Étape</th><th>Livrable</th><th>Durée typique</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1. Préparation</td><td>Pitch deck (10–15 slides), data room, métriques propres</td><td>4–8 semaines</td></tr>
+        <tr><td>2. Prospection</td><td>Liste de 30–100 fonds ciblés, introductions via réseau</td><td>2–4 semaines</td></tr>
+        <tr><td>3. Premiers meetings</td><td>Pitch 30 min, questions/réponses</td><td>4–8 semaines</td></tr>
+        <tr><td>4. Due diligence</td><td>Accès data room (financier, légal, technique)</td><td>4–8 semaines</td></tr>
+        <tr><td>5. Term Sheet</td><td>Lettre d'intention non contraignante (sauf exclusivité)</td><td>Négociation 2–3 semaines</td></tr>
+        <tr><td>6. Closing</td><td>Actes de cession, pacte d'actionnaires, virement des fonds</td><td>4–6 semaines</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>La dilution cumulée — simulation</h3>
+  <p>Illustrons la dilution des fondateurs sur plusieurs tours successifs. Les fondateurs partent avec 100 % et accordent 10 % en BSPCE au management pool à la création.</p>
+
+  <div class="formula-box">
+    <div class="formula-name">Formule de dilution résiduelle</div>
+    <div class="formula-eq">% fondateurs après n tours = % initial × ∏ᵢ (1 − dilutionᵢ)</div>
+    <div class="formula-note">Le produit des compléments de dilution donne le pourcentage résiduel. C'est un produit d'amortissements successifs — analogue à des rendements cumulés.</div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Étape</th><th>Dilution du tour</th><th>% fondateurs (cumulé)</th><th>Valorisation post-money</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Création</td><td>—</td><td>90 % (10 % BSPCE)</td><td>—</td></tr>
+        <tr><td>Seed (600 K€ levés)</td><td>20 %</td><td>72 %</td><td>3 M€</td></tr>
+        <tr><td>Série A (5 M€)</td><td>22 %</td><td>56 %</td><td>22,7 M€</td></tr>
+        <tr><td>Série B (20 M€)</td><td>18 %</td><td>46 %</td><td>110 M€</td></tr>
+        <tr><td>Série C (50 M€)</td><td>15 %</td><td>39 %</td><td>330 M€</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Les fondateurs détiennent ~39 % mais la <strong>valeur en euros</strong> de leur participation est passée de 0 à 39 % × 330 M€ = <strong>~129 M€</strong>. C'est la logique de la dilution "consentie" : accepter la dilution si l'augmentation de valeur par action la compense largement.</p>
+
+  <h3>Instruments alternatifs à l'equity classique</h3>
+  <h4>Venture Debt (Dette Venture)</h4>
+  <div class="def-box">
+    <div class="def-label">Définition</div>
+    <div class="def-term">Venture Debt</div>
+    <p>Prêt accordé par une banque spécialisée ou un fonds de dette à une startup ayant déjà levé du VC. Permet d'allonger le runway sans dilution supplémentaire. Taux : généralement Euribor + 400–700 bps. Assorti de warrants (bons de souscription) donnant au prêteur ~0,5–2 % du capital. Montant typique : 25–50 % du dernier tour equity.</p>
+  </div>
+
+  <h4>Revenue-Based Financing (RBF)</h4>
+  <p>Financement remboursé en pourcentage des revenus mensuels futurs, sans dilution. Le remboursement total est typiquement 1,3× à 1,7× le montant emprunté. Adapté aux startups SaaS avec MRR prévisible. Acteurs : Capchase, Pipe, Re:cap en Europe.</p>
+
+  <h4>Subventions & dispositifs publics (France)</h4>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Dispositif</th><th>Montant</th><th>Conditions</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>French Tech Tremplin</td><td>15–20 K€ + accompagnement</td><td>Entrepreneur issu de QPV ou quartier prioritaire</td></tr>
+        <tr><td>Aide à l'Innovation Bpifrance (AI)</td><td>Jusqu'à 600 K€</td><td>Projet R&D innovant, avance remboursable ou subvention</td></tr>
+        <tr><td>Concours i-Lab</td><td>Jusqu'à 600 K€</td><td>Innovation technologique profonde, concours annuel</td></tr>
+        <tr><td>CIR (Crédit d'Impôt Recherche)</td><td>30 % des dépenses R&D ≤ 100 M€</td><td>Dépenses R&D éligibles — puissant levier de trésorerie</td></tr>
+        <tr><td>JEI (Jeune Entreprise Innovante)</td><td>Exonérations sociales &amp; fiscales</td><td>&lt; 8 ans, &lt; 250 salariés, dépenses R&D ≥ 15 % CA</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <strong>💡 Note ingénieur :</strong> Le CIR est un outil massivement sous-exploité dans les startups deep-tech. Pour une startup de 10 ingénieurs à 60 K€ de salaire brut chacun (soit 600 K€ de masse salariale R&D), le CIR représente ~180 K€ de créance fiscale annuelle — remboursée en trésorerie si la startup est déficitaire (cas quasi-systématique les 3 premières années).
+  </div>
+</section>
+
+<!-- ── SECTION 4 ── -->
+<section id="s4">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title-wrap">
+      <h2>Métriques financières & KPIs</h2>
+      <div class="section-subtitle">SaaS · Marketplace · B2B · Benchmarks sectoriels</div>
+    </div>
+  </div>
+
+  <p>Les métriques d'une startup ne sont pas les métriques d'une entreprise traditionnelle. Un investisseur VC lira rarement le résultat net ou l'EBITDA d'une startup early-stage — il regardera d'abord la croissance, la rétention, et l'efficacité d'acquisition.</p>
+
+  <h3>Les métriques fondamentales (modèle SaaS)</h3>
+
+  <h4>MRR & ARR</h4>
+  <div class="def-box">
+    <div class="def-label">Définition</div>
+    <div class="def-term">MRR — Monthly Recurring Revenue</div>
+    <p>Revenu récurrent mensuel normalisé. Pour un abonnement annuel de 1 200 €, le MRR contributif est 100 €/mois. Le MRR <em>ne comptabilise pas</em> les revenus one-shot (services, licences perpétuelles). <strong>ARR = MRR × 12</strong>.</p>
+  </div>
+
+  <div class="formula-box">
+    <div class="formula-name">Décomposition du MRR (Waterfall)</div>
+    <div class="formula-eq">MRR(t) = MRR(t−1) + New MRR + Expansion MRR − Churn MRR − Contraction MRR</div>
+    <div class="formula-note">
+      New MRR : nouveaux clients | Expansion MRR : upsell/cross-sell<br>
+      Churn MRR : clients perdus | Contraction MRR : downgrades
+    </div>
+  </div>
+
+  <h4>Churn Rate & Net Revenue Retention (NRR)</h4>
+  <div class="formula-box">
+    <div class="formula-name">Churn Rate mensuel</div>
+    <div class="formula-eq">Churn Rate = MRR Churned / MRR début de période</div>
+    <div class="formula-note">Benchmark : &lt; 1 %/mois pour un SaaS B2B excellent ; &lt; 2 %/mois acceptable ; &gt; 3 %/mois problématique.</div>
+  </div>
+
+  <div class="formula-box">
+    <div class="formula-name">Net Revenue Retention (NRR) — ou Net Dollar Retention</div>
+    <div class="formula-eq">NRR = (MRR début + Expansion − Churn − Contraction) / MRR début × 100</div>
+    <div class="formula-note">
+      NRR &gt; 100 % → expansion &gt; churn → croissance organique sur base existante.<br>
+      Benchmark top SaaS : Snowflake : 165 % (2022), HubSpot : 112 %, Slack avant rachat : 125 % <span class="ref">[S-1 filings SEC, 2020–2023]</span>.
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>🔑 NRR : le Saint Graal.</strong> Un NRR > 120 % signifie que la startup pourrait, en théorie, croître sans acquérir aucun nouveau client. C'est le signal le plus fort pour un investisseur.
+  </div>
+
+  <h4>CAC, LTV & le ratio LTV/CAC</h4>
+  <div class="formula-box">
+    <div class="formula-name">Customer Acquisition Cost (CAC)</div>
+    <div class="formula-eq">CAC = (Dépenses Sales & Marketing) / Nombre de nouveaux clients acquis</div>
+    <div class="formula-note">À calculer sur la même période. Distinguer CAC "blended" (tous canaux) et CAC par canal.</div>
+  </div>
+
+  <div class="formula-box">
+    <div class="formula-name">Lifetime Value (LTV) — modèle SaaS</div>
+    <div class="formula-eq">LTV = ARPU × Marge brute / Churn Rate mensuel</div>
+    <div class="formula-note">
+      ARPU : Average Revenue Per User<br>
+      Exemple : ARPU = 500 €/mois, marge brute = 70 %, Churn = 1,5 %/mois<br>
+      LTV = 500 × 0,70 / 0,015 = <strong>23 333 €</strong>
+    </div>
+  </div>
+
+  <div class="formula-box">
+    <div class="formula-name">Ratio LTV / CAC — benchmark de référence</div>
+    <div class="formula-eq">LTV / CAC ≥ 3× → économie unitaire saine</div>
+    <div class="formula-eq">Payback Period = CAC / (ARPU × Marge brute) ≤ 12 mois → excellent</div>
+    <div class="formula-note">Source : David Skok (Matrix Partners), "SaaS Metrics 2.0", 2022 — référence académique de facto.</div>
+  </div>
+
+  <h4>Rule of 40</h4>
+  <div class="def-box">
+    <div class="def-label">Règle empirique — initialisée par Brad Feld, 2015</div>
+    <div class="def-term">Rule of 40</div>
+    <p>Pour un SaaS mature, la somme du <strong>taux de croissance ARR</strong> (en %) et du <strong>taux de marge EBITDA</strong> (en %) doit dépasser 40. C'est un compromis entre croissance et rentabilité.</p>
+  </div>
+
+  <div class="formula-box">
+    <div class="formula-name">Rule of 40</div>
+    <div class="formula-eq">Croissance ARR (%) + Marge EBITDA (%) ≥ 40</div>
+    <div class="formula-note">
+      Exemple A : croissance +60 %, EBITDA -10 % → score 50 → excellent<br>
+      Exemple B : croissance +15 %, EBITDA +20 % → score 35 → passable<br>
+      Exemple C : croissance +5 %, EBITDA +5 % → score 10 → préoccupant<br>
+      <br>
+      Benchmarks 2023 : Salesforce : 43, Adobe : 48, Workday : 41 <span class="ref">[Bessemer Venture Partners, State of the Cloud, 2024]</span>
+    </div>
+  </div>
+
+  <h3>Métriques spécifiques par modèle</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Modèle</th><th>Métriques clés</th><th>Benchmark</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>SaaS B2B</strong></td>
+          <td>ARR, NRR, CAC Payback, MRR Growth</td>
+          <td>NRR > 110 %, MoM growth > 10 % en early-stage</td>
+        </tr>
+        <tr>
+          <td><strong>Marketplace</strong></td>
+          <td>GMV, Take Rate, Liquidity Score</td>
+          <td>Take rate 10–20 %, GMV growth &gt; 2× /an</td>
+        </tr>
+        <tr>
+          <td><strong>E-commerce / DTC</strong></td>
+          <td>CAC, LTV, Repeat Purchase Rate, ROAS</td>
+          <td>LTV/CAC &gt; 3, Repeat Rate &gt; 40 %</td>
+        </tr>
+        <tr>
+          <td><strong>Fintech / Néobanque</strong></td>
+          <td>AUM, Revenue per user, Interchange, NPS</td>
+          <td>Revenue / DAU croissant, NPS &gt; 50</td>
+        </tr>
+        <tr>
+          <td><strong>Deep Tech / Hardware</strong></td>
+          <td>TRL, Gross Margin par unité, Design-to-Market</td>
+          <td>Marge brute hardware &gt; 40 % (target)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Magic Number — efficacité commerciale</h3>
+  <div class="formula-box">
+    <div class="formula-name">Magic Number (SaaS)</div>
+    <div class="formula-eq">Magic Number = ΔRevenu ARR trimestriel / Dépenses S&M trimestre précédent</div>
+    <div class="formula-note">
+      Magic Number &gt; 0,75 → bonne efficacité commerciale, accélérer les dépenses<br>
+      Magic Number 0,5–0,75 → prudence<br>
+      Magic Number &lt; 0,5 → réévaluer la stratégie go-to-market<br>
+      <span class="ref">[Bessemer Venture Partners, "Magic Number" framework, 2007]</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 5 ── -->
+<section id="s5">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title-wrap">
+      <h2>États financiers d'une startup</h2>
+      <div class="section-subtitle">P&L · Cash Flow · Bilan · Lecture critique</div>
+    </div>
+  </div>
+
+  <h3>Le compte de résultat (P&L) d'une startup</h3>
+  <p>Le P&L d'une startup en hypercroissance est souvent <strong>déficitaire</strong> — et c'est intentionnel. L'objectif est d'investir massivement dans la croissance tant que le capital levé le permet. La lecture d'un P&L de startup nécessite de se concentrer sur les <em>marges intermédiaires</em>, pas sur le résultat net.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Ligne P&L</th><th>Définition</th><th>Benchmark startup SaaS B2B</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Revenus (ARR/MRR)</strong></td><td>Revenus récurrents reconnus comptablement</td><td>Croissance &gt; 100 %/an en early-stage</td></tr>
+        <tr><td>COGS (Cost of Goods Sold)</td><td>Hébergement, support, CSM, licences tierces</td><td>15–30 % du revenu</td></tr>
+        <tr><td class="blue"><strong>Gross Profit</strong></td><td>Revenus − COGS</td><td><strong>Marge brute 70–80 %</strong> (SaaS pur)</td></tr>
+        <tr><td>R&D (Research & Development)</td><td>Salaires ingénieurs, infra dev</td><td>20–40 % du revenu</td></tr>
+        <tr><td>S&M (Sales & Marketing)</td><td>Salaires sales, pub, marketing</td><td>30–60 % du revenu</td></tr>
+        <tr><td>G&A (General & Administrative)</td><td>Finance, legal, RH, bureaux</td><td>10–20 % du revenu</td></tr>
+        <tr><td class="accent"><strong>EBITDA / Operating Income</strong></td><td>Gross Profit − Opex</td><td>Souvent -20 % à -100 % en growth</td></tr>
+        <tr><td>Résultat net</td><td>Après intérêts et impôts</td><td>Peu pertinent en early-stage</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert">
+    <strong>⚠️ Piège fréquent :</strong> Ne pas confondre <em>reconnaissance de revenu</em> et <em>encaissement</em>. En SaaS, un contrat annuel signé en janvier pour 12 K€ ne génère que 1 K€ de revenu comptable par mois (étalement linéaire selon IFRS 15). Le cash est reçu en janvier mais le P&L n'en voit que 1/12 par mois. D'où l'importance du Deferred Revenue au bilan.
+  </div>
+
+  <h3>Le tableau des flux de trésorerie (Cash Flow Statement)</h3>
+  <p>Pour une startup, c'est l'état financier le plus crucial : une startup profitable sur le papier peut faire faillite si elle manque de cash. Trois compartiments :</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Compartiment</th><th>Contenu</th><th>Signe typique startup</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Flux opérationnels (CFO)</strong></td>
+          <td>Cash généré/consommé par l'activité quotidienne</td>
+          <td class="accent">Négatif (burn) en early-stage</td>
+        </tr>
+        <tr>
+          <td><strong>Flux d'investissement (CFI)</strong></td>
+          <td>CapEx, acquisitions, cessions d'actifs</td>
+          <td class="accent">Négatif (investissements)</td>
+        </tr>
+        <tr>
+          <td><strong>Flux de financement (CFF)</strong></td>
+          <td>Levées de fonds, remboursements de dettes</td>
+          <td class="blue">Positif lors des levées</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="formula-box">
+    <div class="formula-name">Variation de trésorerie</div>
+    <div class="formula-eq">ΔTrésorerie = CFO + CFI + CFF</div>
+    <div class="formula-note">Une startup en Series A typique aura : CFO = -150 K€/mois, CFI = -20 K€/mois, CFF = 0 (hors levée). Net burn = 170 K€/mois.</div>
+  </div>
+
+  <h3>Le bilan d'une startup</h3>
+  <p>Le bilan (balance sheet) d'une startup jeune est souvent simple mais doit être lu à l'aune des <em>capitaux propres négatifs</em> (déficit accumulé) et du <em>deferred revenue</em>.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>ACTIF</th><th>Montant typique</th><th>PASSIF</th><th>Montant typique</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Trésorerie & équivalents</td><td>3–15 M€</td>
+          <td>Deferred Revenue</td><td>500 K€ – 2 M€</td>
+        </tr>
+        <tr>
+          <td>Créances clients</td><td>200–800 K€</td>
+          <td>Dettes fournisseurs</td><td>100–400 K€</td>
+        </tr>
+        <tr>
+          <td>Immobilisations incorporelles (logiciels)</td><td>Variable</td>
+          <td>Dettes sociales & fiscales</td><td>200–600 K€</td>
+        </tr>
+        <tr>
+          <td>Actifs R&D capitalisés</td><td>0–2 M€</td>
+          <td>Capitaux propres</td><td><em>Souvent négatifs</em></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <strong>🔎 Deferred Revenue :</strong> Contra-intuitivement, un Deferred Revenue (produits constatés d'avance) élevé est un signal positif pour un SaaS : cela signifie que les clients paient <em>à l'avance</em> (facturation annuelle), ce qui améliore le BFR et sécurise le cash futur.
+  </div>
+</section>
+
+<!-- ── SECTION 6 ── -->
+<section id="s6">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-title-wrap">
+      <h2>Valorisation des startups</h2>
+      <div class="section-subtitle">DCF · Multiples · Pre-money · Méthodes VC</div>
+    </div>
+  </div>
+
+  <p>Valoriser une startup est fondamentalement un exercice d'<strong>estimation sous incertitude radicale</strong>. Les méthodes classiques (DCF) s'appliquent avec de fortes hypothèses ; les praticiens utilisent souvent des méthodes de multiples ou la méthode VC.</p>
+
+  <h3>Méthode des multiples (comparables)</h3>
+  <p>La plus utilisée en pratique pour les startups SaaS en croissance. On compare la startup à des sociétés cotées ou récemment acquises présentant un profil similaire.</p>
+
+  <div class="formula-box">
+    <div class="formula-name">Valorisation par multiples ARR (SaaS)</div>
+    <div class="formula-eq">Valorisation = ARR × Multiple EV/ARR</div>
+    <div class="formula-note">
+      Multiple EV/ARR corrélé à la croissance : croissance 20 % → 5–7×, 50 % → 8–12×, 100 % → 15–25×<br>
+      Référence : Bessemer Venture Partners BVP Nasdaq Cloud Index. En 2021 (pic) : médiane 15×. En 2023 (correction) : médiane 5–7×.
+    </div>
+  </div>
+
+  <h3>La méthode VC (Venture Capital Method)</h3>
+  <p>Formalisée par William Sahlman (Harvard Business School, 1987) <span class="ref">[Sahlman, "A Method for Valuing High-Risk, Long-Term Investments: The Venture Capital Method", HBS Note, 1987]</span>. Elle raisonne à rebours depuis la sortie.</p>
+
+  <div class="formula-box">
+    <div class="formula-name">Étape 1 — Valorisation à la sortie (Terminal Value)</div>
+    <div class="formula-eq">TV = ARR projeté (année N) × Multiple EV/ARR sectoriel</div>
+    <div class="formula-name" style="margin-top:0.8rem">Étape 2 — Valeur actuelle pour l'investisseur</div>
+    <div class="formula-eq">PV(TV) = TV / (1 + r)^N</div>
+    <div class="formula-name" style="margin-top:0.8rem">Étape 3 — % requis pour atteindre l'objectif de retour</div>
+    <div class="formula-eq">% VC = Investissement × Target ROI multiple / PV(TV)</div>
+    <div class="formula-note">
+      Exemple : Investissement 5 M€, Target 10×, horizon 5 ans, TV = 200 M€, taux 30 %<br>
+      PV = 200 / 1,30^5 = 52,8 M€ | % VC = (5 × 10) / 52,8 = 9,5 %<br>
+      Pre-money valuation = 5 M€ / 9,5 % − 5 M€ = 47,6 M€
+    </div>
+  </div>
+
+  <h3>DCF (Discounted Cash Flows) adapté aux startups</h3>
+  <p>Le DCF classique <span class="ref">[Damodaran, "Investment Valuation", 3e éd., 2012]</span> peine à s'appliquer aux startups pour deux raisons : (1) les flux de trésorerie sont négatifs sur 3–5 ans, (2) l'incertitude sur les hypothèses est extrême. On utilise une variante avec <strong>scénarios pondérés</strong> :</p>
+
+  <div class="formula-box">
+    <div class="formula-name">DCF scénarisé</div>
+    <div class="formula-eq">Valeur = Σᵢ [pᵢ × DCFᵢ(cash flows projetés, taux d'actualisation rᵢ)]</div>
+    <div class="formula-note">
+      Scénario optimiste (p=30%) : WACC = 25 %, croissance long terme 5 %<br>
+      Scénario médian (p=50%) : WACC = 35 %, croissance long terme 3 %<br>
+      Scénario pessimiste (p=20%) : valeur résiduelle = 0 (liquidation)<br>
+      WACC élevé (25–40 %) car prime de risque spécifique startup très supérieure aux 6–8 % du WACC entreprise cotée.
+    </div>
+  </div>
+
+  <h3>Taux d'actualisation pour les startups</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Stade</th><th>Taux de rendement requis (IRR target VC)</th><th>Justification</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Pre-seed / Seed</td><td>50 – 100 % par an</td><td>Taux d'échec &gt; 90 %, risque maximal</td></tr>
+        <tr><td>Série A</td><td>35 – 50 %</td><td>PMF en cours de validation</td></tr>
+        <tr><td>Série B/C</td><td>25 – 35 %</td><td>Modèle validé, risque d'exécution</td></tr>
+        <tr><td>Pre-IPO / Série D+</td><td>15 – 25 %</td><td>Proche des marchés publics</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Ces taux reflètent l'<strong>axiome fondamental du VC</strong> : un fonds investit dans 20 sociétés, espérant que 2–3 "power law" sociétés retournent ×20–×100 et compensent les 15 échecs <span class="ref">[Thiel, "Zero to One", 2014, ch. 7 — Power Law]</span>.</p>
+
+  <h3>Down Round — le signal le plus négatif</h3>
+  <div class="def-box">
+    <div class="def-label">Définition</div>
+    <div class="def-term">Down Round</div>
+    <p>Tour de table à une valorisation <em>inférieure</em> à celle du tour précédent. Signal extrêmement négatif : déclenche les clauses d'anti-dilution, détruit la confiance des employés (BSPCE under-water), et fragilise les relations avec les investisseurs existants. Exemples : Klarna (valorisée 45 Md$ en 2021, 6,7 Md$ en 2022 − 85 %), Bolt (5 Md$ → 355 M$ en 2023).</p>
+  </div>
+</section>
+
+<!-- ── SECTION 7 ── -->
+<section id="s7">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div class="section-title-wrap">
+      <h2>Term Sheet & Due Diligence</h2>
+      <div class="section-subtitle">Négociation · Clauses · Data Room</div>
+    </div>
+  </div>
+
+  <h3>Anatomie d'un Term Sheet</h3>
+  <p>Le term sheet (ou lettre d'intention) est un document <strong>non contraignant</strong> (sauf exclusivité et confidentialité) résumant les conditions d'un investissement. C'est le document clé à comprendre et négocier. Il comporte typiquement deux grandes parties :</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Clause</th><th>Description</th><th>Point de vigilance</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Valorisation pre-money</strong></td>
+          <td>Valeur de la société avant investissement</td>
+          <td>Base de calcul de toutes les dilutions</td>
+        </tr>
+        <tr>
+          <td><strong>Montant investi</strong></td>
+          <td>Ticket total du tour</td>
+          <td>Tranches ou versement unique ?</td>
+        </tr>
+        <tr>
+          <td><strong>Type d'actions</strong></td>
+          <td>Ordinaires vs Préférentielles</td>
+          <td>Déclenche les droits de liq. préférentielle</td>
+        </tr>
+        <tr>
+          <td><strong>Liquidation Preference</strong></td>
+          <td>1×, 2× non participante vs participante</td>
+          <td class="accent">Clause la plus impactante en cas de vente modeste</td>
+        </tr>
+        <tr>
+          <td><strong>Anti-dilution</strong></td>
+          <td>Broad-based WA vs Full Ratchet</td>
+          <td class="accent">Douloureux en cas de down round</td>
+        </tr>
+        <tr>
+          <td><strong>Board composition</strong></td>
+          <td>Nombre de sièges par partie</td>
+          <td>Qui contrôle réellement l'entreprise ?</td>
+        </tr>
+        <tr>
+          <td><strong>Pro-rata rights</strong></td>
+          <td>Droit de participer aux tours suivants</td>
+          <td>Signal fort : les meilleurs VC veulent leurs pro-rata</td>
+        </tr>
+        <tr>
+          <td><strong>Exclusivité</strong></td>
+          <td>30–60 jours sans processus concurrent</td>
+          <td class="accent">Contraignant — ne signer qu'avec un fonds sérieux</td>
+        </tr>
+        <tr>
+          <td><strong>ESOP/BSPCE pool</strong></td>
+          <td>Réservation de X % pour les futurs employés</td>
+          <td>Souvent créé pre-money → dilue les fondateurs</td>
+        </tr>
+        <tr>
+          <td><strong>Drag-along / Tag-along</strong></td>
+          <td>Droits de vente forcée / accompagnement</td>
+          <td>Seuil de déclenchement à négocier</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert">
+    <strong>⚠️ Piège ESOP pre-money :</strong> Si un VC propose d'inclure un ESOP pool de 15 % dans la valorisation pre-money, cela dilue <em>uniquement</em> les fondateurs (pas l'investisseur). Exemple : pre-money annoncé 10 M€, ESOP 15 % inclus → les fondateurs ne valorisent réellement leur part que sur 85 % × 10 M€ = 8,5 M€. Toujours calculer l'impact de l'ESOP en dollars.
+  </div>
+
+  <h3>La Data Room</h3>
+  <p>Espace sécurisé de partage de documents permettant à l'investisseur de réaliser sa due diligence. Elle doit être préparée <em>avant</em> de commencer les discussions. Contenu standard :</p>
+
+  <details>
+    <summary>Catégorie 1 — Financier</summary>
+    <div class="details-body">
+      États financiers des 3 dernières années, tableau de bord KPIs mensuel (MRR waterfall, churn, CAC, LTV), modèle financier 3–5 ans, extrait Kbis, derniers comptes annuels certifiés.
+    </div>
+  </details>
+  <details>
+    <summary>Catégorie 2 — Juridique & Corporate</summary>
+    <div class="details-body">
+      Statuts, pactes d'actionnaires existants, cap table détaillée (fully diluted), registre des BSPCE émis, contrats significatifs (clients, fournisseurs, loyers), propriété intellectuelle (brevets, marques déposées).
+    </div>
+  </details>
+  <details>
+    <summary>Catégorie 3 — Produit & Technique</summary>
+    <div class="details-body">
+      Architecture technique (diagramme système), dette technique documentée, roadmap produit 12 mois, métriques d'usage produit, indicateurs de performance (uptime, temps de réponse), sécurité des données (RGPD, certifications ISO 27001 si applicable).
+    </div>
+  </details>
+  <details>
+    <summary>Catégorie 4 — Commercial</summary>
+    <div class="details-body">
+      Liste des 20 plus grands clients avec ARR, contrats clients significatifs, pipeline commercial, NPS/CSAT, lettres d'intention (LOI) en cours.
+    </div>
+  </details>
+  <details>
+    <summary>Catégorie 5 — RH</summary>
+    <div class="details-body">
+      Organigramme, contrats des dirigeants et key employees, plan BSPCE (ESOP pool, vesting schedules), politique de rémunération, turnover historique.
+    </div>
+  </details>
+</section>
+
+<!-- ── SECTION 8 ── -->
+<section id="s8">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <div class="section-title-wrap">
+      <h2>Stratégies de sortie (Exit)</h2>
+      <div class="section-subtitle">IPO · M&A · Secondary · Liquidation</div>
+    </div>
+  </div>
+
+  <p>L'exit est l'événement de liquidité permettant aux actionnaires de réaliser leurs plus-values. Pour un fonds VC dont la durée de vie est typiquement <strong>10 ans</strong> (période d'investissement 5 ans + gestion 5 ans), l'exit est une contrainte structurelle.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Type d'exit</th><th>Mécanisme</th><th>Avantages</th><th>Inconvénients / Conditions</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="blue"><strong>IPO (Introduction en Bourse)</strong></td>
+          <td>Offre publique sur NYSE, Nasdaq, Euronext</td>
+          <td>Liquidité partielle, valorisation élevée, notoriété</td>
+          <td>Coût 5–8 % de l'opération, obligation de transparence, lock-up 180 jours</td>
+        </tr>
+        <tr>
+          <td class="accent"><strong>M&A (Acquisition Stratégique)</strong></td>
+          <td>Rachat par un industriel ou concurrent</td>
+          <td>Prime de contrôle (20–40 % vs cours), rapidité</td>
+          <td>Perte d'indépendance, risque d'intégration culturelle</td>
+        </tr>
+        <tr>
+          <td><strong>Secondary (Vente secondaire)</strong></td>
+          <td>Vente de parts à un autre fonds (PE, crossover)</td>
+          <td>Liquidité partielle pour fondateurs/BA sans exit total</td>
+          <td>Valorisation souvent décotée vs primary</td>
+        </tr>
+        <tr>
+          <td><strong>SPAC</strong></td>
+          <td>Fusion avec une "blank check company" cotée</td>
+          <td>IPO plus rapide, moins de contraintes réglementaires</td>
+          <td>Très décriés après vague 2020–2021 (sous-performance des SPACs)</td>
+        </tr>
+        <tr>
+          <td><strong>Liquidation</strong></td>
+          <td>Dissolution et vente des actifs</td>
+          <td>—</td>
+          <td>Issue par défaut : les actionnaires préférentiels sont servis en premier</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Multiples de sortie historiques</h3>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-val">×3,4</div>
+      <div class="kpi-label">Multiple médian des fonds VC (DPI)</div>
+      <div class="kpi-note">Distribution to Paid-In, millésimes 2005–2015 <span class="ref">[Cambridge Associates, 2023]</span></div>
+    </div>
+    <div class="kpi-card blue">
+      <div class="kpi-val">16,8 %</div>
+      <div class="kpi-label">IRR médian VC US (10 ans)</div>
+      <div class="kpi-note">Fonds vintage 2010–2015 <span class="ref">[Pitchbook, NVCA, 2023]</span></div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-val">5–7 ans</div>
+      <div class="kpi-label">Délai médian jusqu'à l'exit</div>
+      <div class="kpi-note">Depuis le 1er investissement institutionnel <span class="ref">[CB Insights, 2023]</span></div>
+    </div>
+  </div>
+
+  <h3>La règle de la Power Law</h3>
+  <p>Dans un portefeuille VC, la distribution des retours suit une loi de puissance (<em>power law</em>) et non une distribution normale. Peter Thiel <span class="ref">[Thiel & Masters, "Zero to One", 2014]</span> et Andreessen Horowitz documentent que <strong>les ~5 % des investissements les meilleurs génèrent &gt;50 % des retours totaux du fonds</strong>. Implication : les VC cherchent des "outliers", pas des entreprises moyennement bonnes. D'où leur tolérance au risque élevé.</p>
+
+  <div class="formula-box">
+    <div class="formula-name">IRR (Internal Rate of Return) — rappel</div>
+    <div class="formula-eq">NPV = Σ [CFₜ / (1 + IRR)ᵗ] = 0</div>
+    <div class="formula-note">
+      L'IRR est le taux qui annule la VAN. Pour un investissement de 2 M€ retournant 20 M€ en 5 ans :<br>
+      2 × (1+IRR)^5 = 20 → IRR = (10)^(1/5) − 1 ≈ 58,5 %/an
+    </div>
+  </div>
+</section>
+
+<!-- ── CONCLUSION ── -->
+<section style="background: var(--ink); color: var(--paper); border-bottom: none;">
+  <div class="section-header" style="margin-bottom: 1.5rem;">
+    <div class="section-num" style="color: var(--accent);">∞</div>
+    <div class="section-title-wrap">
+      <h2 style="color: #fff;">Synthèse — Ce que retenir absolument</h2>
+      <div class="section-subtitle" style="color: #ffffff55;">10 règles d'or pour l'ingénieur en startup</div>
+    </div>
+  </div>
+
+  <div class="kpi-grid" style="max-width: 900px;">
+    <div style="background:#ffffff12; border:1px solid #ffffff22; padding:1.2rem; border-left: 3px solid var(--accent);">
+      <div style="font-family:var(--mono); font-size:0.65rem; color:var(--accent); margin-bottom:0.3rem;">RÈGLE 01</div>
+      <div style="font-size:0.88rem; color:#ffffffcc; line-height:1.6;"><strong style="color:#fff;">Le runway, d'abord.</strong> Toujours savoir combien de mois il reste. En dessous de 9 mois, lever de fonds est la priorité absolue.</div>
+    </div>
+    <div style="background:#ffffff12; border:1px solid #ffffff22; padding:1.2rem; border-left: 3px solid var(--accent);">
+      <div style="font-family:var(--mono); font-size:0.65rem; color:var(--accent); margin-bottom:0.3rem;">RÈGLE 02</div>
+      <div style="font-size:0.88rem; color:#ffffffcc; line-height:1.6;"><strong style="color:#fff;">Marge brute avant tout.</strong> Un SaaS &lt;60 % de marge brute a un problème structurel. Target : ≥70 %.</div>
+    </div>
+    <div style="background:#ffffff12; border:1px solid #ffffff22; padding:1.2rem; border-left: 3px solid var(--accent);">
+      <div style="font-family:var(--mono); font-size:0.65rem; color:var(--accent); margin-bottom:0.3rem;">RÈGLE 03</div>
+      <div style="font-size:0.88rem; color:#ffffffcc; line-height:1.6;"><strong style="color:#fff;">LTV/CAC ≥ 3.</strong> Si chaque euro dépensé en acquisition rapporte moins de 3 euros de valeur vie, le moteur de croissance est cassé.</div>
+    </div>
+    <div style="background:#ffffff12; border:1px solid #ffffff22; padding:1.2rem; border-left: 3px solid var(--accent);">
+      <div style="font-family:var(--mono); font-size:0.65rem; color:var(--accent); margin-bottom:0.3rem;">RÈGLE 04</div>
+      <div style="font-size:0.88rem; color:#ffffffcc; line-height:1.6;"><strong style="color:#fff;">Lisez le term sheet ligne par ligne.</strong> La liquidation préférentielle participante peut vous coûter des millions — faites-vous assister d'un avocat M&A spécialisé.</div>
+    </div>
+    <div style="background:#ffffff12; border:1px solid #ffffff22; padding:1.2rem; border-left: 3px solid var(--accent);">
+      <div style="font-family:var(--mono); font-size:0.65rem; color:var(--accent); margin-bottom:0.3rem;">RÈGLE 05</div>
+      <div style="font-size:0.88rem; color:#ffffffcc; line-height:1.6;"><strong style="color:#fff;">Le CIR est gratuit.</strong> Réclamez-le dès la première dépense R&D. C'est souvent la deuxième source de trésorerie après la levée.</div>
+    </div>
+    <div style="background:#ffffff12; border:1px solid #ffffff22; padding:1.2rem; border-left: 3px solid var(--accent);">
+      <div style="font-family:var(--mono); font-size:0.65rem; color:var(--accent); margin-bottom:0.3rem;">RÈGLE 06</div>
+      <div style="font-size:0.88rem; color:#ffffffcc; line-height:1.6;"><strong style="color:#fff;">NRR &gt; 100 % : la croissance parfaite.</strong> Si vos clients existants vous rapportent plus chaque année qu'il y a un an, c'est le signal le plus fort pour un investisseur.</div>
+    </div>
+    <div style="background:#ffffff12; border:1px solid #ffffff22; padding:1.2rem; border-left: 3px solid var(--accent);">
+      <div style="font-family:var(--mono); font-size:0.65rem; color:var(--accent); margin-bottom:0.3rem;">RÈGLE 07</div>
+      <div style="font-size:0.88rem; color:#ffffffcc; line-height:1.6;"><strong style="color:#fff;">La dilution n'est pas un problème si la valeur monte.</strong> Passer de 100 % à 35 % sur 300 M€ vaut mieux que garder 100 % sur 0 €.</div>
+    </div>
+    <div style="background:#ffffff12; border:1px solid #ffffff22; padding:1.2rem; border-left: 3px solid var(--accent);">
+      <div style="font-family:var(--mono); font-size:0.65rem; color:var(--accent); margin-bottom:0.3rem;">RÈGLE 08</div>
+      <div style="font-size:0.88rem; color:#ffffffcc; line-height:1.6;"><strong style="color:#fff;">P&L ≠ Cash.</strong> Une startup peut être profitable comptablement et manquer de cash (ou l'inverse). Suivez le cash, pas le résultat net.</div>
+    </div>
+    <div style="background:#ffffff12; border:1px solid #ffffff22; padding:1.2rem; border-left: 3px solid var(--accent);">
+      <div style="font-family:var(--mono); font-size:0.65rem; color:var(--accent); margin-bottom:0.3rem;">RÈGLE 09</div>
+      <div style="font-size:0.88rem; color:#ffffffcc; line-height:1.6;"><strong style="color:#fff;">Préparez la data room avant le premier meeting.</strong> Un investisseur sérieux la demandera dans la semaine.</div>
+    </div>
+    <div style="background:#ffffff12; border:1px solid #ffffff22; padding:1.2rem; border-left: 3px solid var(--accent);">
+      <div style="font-family:var(--mono); font-size:0.65rem; color:var(--accent); margin-bottom:0.3rem;">RÈGLE 10</div>
+      <div style="font-size:0.88rem; color:#ffffffcc; line-height:1.6;"><strong style="color:#fff;">Rule of 40 pour les arbitrages croissance/rentabilité.</strong> En dessous de 40, vous êtes dans la zone de danger aux yeux des investisseurs late-stage.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RÉFÉRENCES ── -->
+<div class="refs-section" id="refs">
+  <h2>Références bibliographiques</h2>
+  <ul class="refs-list">
+    <li><span class="ref-num">[1]</span> Commission Européenne. Recommandation 2003/361/CE concernant la définition des micro, petites et moyennes entreprises. JOCE, 2003.</li>
+    <li><span class="ref-num">[2]</span> INSEE. Faits et chiffres sur les PME, ETI et grandes entreprises. Édition 2023. statistiques.public.lu / insee.fr.</li>
+    <li><span class="ref-num">[3]</span> Blank, S. (2010). "What's a Startup? First Principles." steveblank.com.</li>
+    <li><span class="ref-num">[4]</span> Ries, E. (2011). <em>The Lean Startup</em>. Crown Business.</li>
+    <li><span class="ref-num">[5]</span> Bpifrance. <em>Baromètre des startups et du capital-risque en France</em>. Éditions 2023–2024.</li>
+    <li><span class="ref-num">[6]</span> Y Combinator. Standard Deal Terms. ycombinator.com, 2023.</li>
+    <li><span class="ref-num">[7]</span> Sahlman, W. A. (1987). "A Method for Valuing High-Risk, Long-Term Investments: The Venture Capital Method." Harvard Business School Note #9-288-006.</li>
+    <li><span class="ref-num">[8]</span> Damodaran, A. (2012). <em>Investment Valuation: Tools and Techniques for Determining the Value of Any Asset</em>. 3rd ed. Wiley Finance.</li>
+    <li><span class="ref-num">[9]</span> Skok, D. (2022). "SaaS Metrics 2.0 — A Guide to Measuring and Improving What Matters." forentrepreneurs.com. Matrix Partners.</li>
+    <li><span class="ref-num">[10]</span> Bessemer Venture Partners. <em>State of the Cloud Report</em>. 2024. bvp.com.</li>
+    <li><span class="ref-num">[11]</span> Feld, B. & Mendelson, J. (2019). <em>Venture Deals: Be Smarter Than Your Lawyer and Venture Capitalist</em>. 4th ed. Wiley.</li>
+    <li><span class="ref-num">[12]</span> Thiel, P. & Masters, B. (2014). <em>Zero to One: Notes on Startups, or How to Build the Future</em>. Crown Business. Ch. 7 "Follow the Money".</li>
+    <li><span class="ref-num">[13]</span> CB Insights. <em>The State of Venture Report Q4 2023</em>. cbinsights.com.</li>
+    <li><span class="ref-num">[14]</span> Pitchbook / NVCA. <em>Venture Monitor Q4 2023</em>. pitchbook.com.</li>
+    <li><span class="ref-num">[15]</span> Cambridge Associates. <em>US Venture Capital Index and Selected Benchmark Statistics</em>. 2023.</li>
+    <li><span class="ref-num">[16]</span> Bloomberg. "Mistral AI raises $600M in Series B." juin 2024.</li>
+    <li><span class="ref-num">[17]</span> SEC EDGAR. S-1 Filings : Snowflake (2020), HubSpot (2014), Slack (2019). sec.gov.</li>
+    <li><span class="ref-num">[18]</span> First Round Capital. <em>State of Startups Survey</em>. 2023. firstround.com.</li>
+    <li><span class="ref-num">[19]</span> Direction Générale des Finances Publiques. <em>Guide pratique du Crédit d'Impôt Recherche</em>. Édition 2024. impots.gouv.fr.</li>
+    <li><span class="ref-num">[20]</span> Berk, J. & DeMarzo, P. (2020). <em>Corporate Finance</em>. 5th ed. Pearson. Chapitres 14–18 (structure du capital, levées de fonds).</li>
+  </ul>
+</div>
+
+</main>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const scrollTop = doc.scrollTop || document.body.scrollTop;
+    const scrollHeight = doc.scrollHeight - doc.clientHeight;
+    const progress = scrollHeight > 0 ? scrollTop / scrollHeight : 0;
+    document.getElementById('progress').style.transform = `scaleX(${progress})`;
+  });
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id], div[id="refs"]');
+  const navLinks = document.querySelectorAll('nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        const id = entry.target.id;
+        const active = document.querySelector(`nav a[href="#${id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -60% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
